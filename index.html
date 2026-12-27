@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class Attendance Manager — Daily Register & Monthly Report</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>📋 Class Attendance Manager</h1>
+    <p class="sub">A digital class register for teachers: mark present / late / absent each day, get a monthly report per student with low-attendance warnings, and export CSV files for school records. Data stays in your browser.</p>
+    <label class="class-label">Class
+      <input type="text" id="class-name">
+    </label>
+  </header>
+
+  <section class="card">
+    <h2>Mark attendance</h2>
+    <div class="row">
+      <label>Date <input type="date" id="date"></label>
+      <button id="mark-all" class="primary">Mark all present</button>
+    </div>
+    <p id="day-summary" class="hint"></p>
+    <div id="mark-list"></div>
+  </section>
+
+  <section class="card">
+    <h2>Monthly report</h2>
+    <div class="row">
+      <label>Month <input type="month" id="month"></label>
+      <button id="export-report" class="ghost">Export report CSV</button>
+      <button id="export-register" class="ghost">Export register CSV (P/A/L)</button>
+    </div>
+    <p id="report-note" class="hint"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Roll</th><th>Name</th><th>Present</th><th>Late</th><th>Absent</th><th>Class days</th><th>Attendance</th></tr></thead>
+        <tbody id="report-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Students</h2>
+    <div id="student-list"></div>
+    <div class="row">
+      <input type="text" id="roll" placeholder="Roll" class="roll-input">
+      <input type="text" id="name" placeholder="Student name" class="name-input">
+      <button id="add-student" class="primary">Add student</button>
+    </div>
+    <p id="student-error" class="error"></p>
+    <h3>Bulk add</h3>
+    <p class="hint">One student per line: <code>roll name</code> — e.g. <code>4 Fatema Begum</code>. Lines without a roll get the next number automatically.</p>
+    <textarea id="bulk" rows="4" placeholder="4 Fatema Begum&#10;5 Sakibul Islam&#10;6 Nusrat Jahan"></textarea>
+    <button id="bulk-add" class="ghost">Add all</button>
+  </section>
+</main>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

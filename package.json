@@ -1,0 +1,1 @@
+{"author":"Al Rafi Nayan","description":"Digital class register for teachers: daily attendance marking, monthly reports, low-attendance warnings, CSV exports.","license":"MIT","name":"class-attendance-manager","scripts":{"test":"node --test"},"version":"1.0.0"}
